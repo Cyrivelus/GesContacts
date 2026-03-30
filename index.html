@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestionnaire de Contacts</title>
+    <style>
+      :root {
+        font-family: Arial, sans-serif;
+        color: #333;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        background: #f3f7fb;
+      }
+      h1,
+      h2 {
+        margin: 0 0 12px 0;
+        color: #1b4b72;
+      }
+      section {
+        margin-bottom: 24px;
+        background: #fff;
+        border: 1px solid #d9e4ee;
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: 0 2px 8px rgba(30, 50, 80, 0.08);
+      }
+      input,
+      button,
+      select {
+        font-size: 1rem;
+        padding: 8px 10px;
+        margin: 4px 0;
+        border: 1px solid #aac0d7;
+        border-radius: 4px;
+      }
+      button {
+        background: #1b4b72;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #2b6b9f;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid #bdcddf;
+      }
+      th,
+      td {
+        padding: 8px;
+        text-align: left;
+      }
+      tr:nth-child(even) {
+        background: #f8faff;
+      }
+      .actions button {
+        margin-right: 4px;
+      }
+      .pagination-badge {
+        display: inline-block;
+        margin-right: 10px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #1b4b72;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Gestionnaire de Contacts</h1>
+
+    <section>
+      <h2>Ajouter / Modifier un contact</h2>
+      <form id="formAjouter">
+        <input type="hidden" id="contactId" value="" />
+        <input type="text" id="nom" placeholder="Nom" required />
+        <input type="text" id="prenom" placeholder="Prénom" required />
+        <input type="tel" id="telephone" placeholder="Téléphone" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <div style="margin-top: 8px">
+          <button type="submit" id="btnAjouter">Ajouter</button>
+          <button type="button" id="btnAnnuler" style="background: #777">
+            Annuler
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Rechercher et filtrer</h2>
+      <input type="text" id="recherche" placeholder="Rechercher un contact" />
+      <div
+        style="margin-top: 8px; display: flex; gap: 8px; align-items: center"
+      >
+        <label for="filtreChamp">Champ :</label>
+        <select id="filtreChamp">
+          <option value="all">Tous</option>
+          <option value="nom">Nom</option>
+          <option value="prenom">Prénom</option>
+          <option value="telephone">Téléphone</option>
+          <option value="email">Email</option>
+        </select>
+        <label for="triChamp">Trier par :</label>
+        <select id="triChamp">
+          <option value="id">ID</option>
+          <option value="nom">Nom</option>
+          <option value="prenom">Prénom</option>
+          <option value="telephone">Téléphone</option>
+          <option value="email">Email</option>
+        </select>
+        <select id="triDirection">
+          <option value="asc">Ascendant</option>
+          <option value="desc">Descendant</option>
+        </select>
+        <label for="pageSize">Par page :</label>
+        <input
+          type="number"
+          id="pageSize"
+          value="5"
+          min="1"
+          max="25"
+          style="width: 70px"
+        />
+      </div>
+      <div id="paginationControls" style="margin-top: 10px"></div>
+    </section>
+
+    <section>
+      <h2>Upload de contacts</h2>
+      <input type="file" id="fichierUpload" accept=".json,.csv" />
+      <button id="btnUpload" type="button">Upload</button>
+      <button id="btnExportJson" type="button">Exporter JSON</button>
+      <button id="btnExportCsv" type="button">Exporter CSV</button>
+      <p style="font-size: 0.9rem; color: #555">
+        Format JSON :
+        [{"nom":"Doe","prenom":"John","telephone":"0102030405","email":"john@example.com"},
+        ...]
+      </p>
+    </section>
+
+    <section>
+      <h2>Liste des contacts</h2>
+      <table id="tableContacts">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Téléphone</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="corpsTable"></tbody>
+      </table>
+    </section>
+
+    <script>
+      var exports = {};
+    </script>
+
+    <script src="dist/contact.js"></script>
+  </body>
+</html>
